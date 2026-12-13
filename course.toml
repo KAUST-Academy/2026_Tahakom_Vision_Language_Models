@@ -34,12 +34,17 @@ repo         = "KAUST-Academy/2026_Tahakom_Vision_Language_Models"
 license      = "GPL-3.0"
 license_note = "Recording and uploading lectures online is not permitted."
 
+# Heading of the Extra page, which holds the prerequisite reading.
+extra_title = "Prerequisite Reading"
+extra_blurb = "The decks that teach the background the five days build on. Read them before the course, in this order; each says which days it prepares for."
+
 # Shown under the "Course Overview" heading on the home page.
 summary = """
 Five days, each built around one lecture deck and two hands-on labs. The labs
 train or adapt a model in the notebook on a public dataset, and every one of
 them runs from top to bottom on a free Colab T4 GPU in under twenty minutes of
 compute.
+The Extra page lists the decks to read before the course.
 """
 
 # -----------------------------------------------------------------------------
@@ -232,3 +237,115 @@ icon  = "ri-building-line"
   file   = "Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
   status = "ready"
+
+# -----------------------------------------------------------------------------
+# Extra — prerequisite reading. Decks from the KAUST Academy course library
+# (Artificial-Intelligence-Courses, Lectures/), file names prefixed with their
+# course and number, that teach the background the five days build on. Listed
+# in the order to read them in; each says which days it prepares for.
+# -----------------------------------------------------------------------------
+
+[[extra]]
+name   = "Introduction to Transformers"
+detail = "Before Day 1: self-attention, positional encodings and the encoder and decoder blocks that every model in the course is built from"
+kind   = "reading"
+file   = "Extra/NLP_06_Transformers.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Vision Transformers"
+detail = "Before Day 1: how an image becomes a sequence of patch tokens, the class token, and the ViT, DeiT and Swin designs"
+kind   = "reading"
+file   = "Extra/CV_08_Vision_Transformers.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Object Detection"
+detail = "Before Day 3: bounding boxes, IoU, non-maximum suppression, mAP and detectors up to DETR"
+kind   = "reading"
+file   = "Extra/CV_04_Object_Detection.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Contrastive Learning Methods"
+detail = "Before Day 1: contrastive self-supervised learning with SimCLR and MoCo, the idea CLIP extends to image-text pairs"
+kind   = "reading"
+file   = "Extra/CV_20_Contrastive_Learning_Methods.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Large Language Models"
+detail = "Before Days 1 and 2: how large language models are pretrained and how they generate text"
+kind   = "reading"
+file   = "Extra/NLP_07_Large_Language_Models.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Fine-Tuning LLMs and RLHF"
+detail = "Before Days 2 and 4: LoRA and QLoRA, the RLHF pipeline, DPO, and catastrophic forgetting"
+kind   = "reading"
+file   = "Extra/NLP_08_Fine_Tuning_LLMs_and_RLHF.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Prompting and Retrieval-Augmented Generation"
+detail = "Before Day 3: chain-of-thought prompting and retrieval-augmented generation"
+kind   = "reading"
+file   = "Extra/NLP_09_Prompting_and_RAG.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Agentic AI"
+detail = "Before Day 3: the ReAct loop, function calling and the Model Context Protocol"
+kind   = "reading"
+file   = "Extra/NLP_11_Agentic_AI.pdf"
+status = "ready"
+
+[[extra]]
+name   = "AI Safety for Agents"
+detail = "Before Day 5: prompt injection and the defences against it, including CaMeL and AgentDojo"
+kind   = "reading"
+file   = "Extra/NLP_12_AI_Safety_for_Agents.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Mixture of Experts Models"
+detail = "Before Day 4: expert routing and load balancing"
+kind   = "reading"
+file   = "Extra/NLP_13_Mixture_of_Experts.pdf"
+status = "ready"
+
+[[extra]]
+name   = "RL Post-Training for Reasoning: GRPO and GSPO"
+detail = "Before Day 4: GRPO and reinforcement learning with verifiable rewards"
+kind   = "reading"
+file   = "Extra/NLP_15_RL_Post_Training_GRPO_and_GSPO.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Inference Optimisation for Large Models"
+detail = "Before Day 4: quantization, pruning and knowledge distillation"
+kind   = "reading"
+file   = "Extra/NLP_17_Inference_Optimisation.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Evaluating Large Language Models"
+detail = "Before Days 4 and 5: benchmark contamination, LLM-as-a-judge and standard errors on benchmark scores"
+kind   = "reading"
+file   = "Extra/NLP_23_LLM_Evaluation.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Distributed Training and Serving"
+detail = "Before Days 2 and 4: ZeRO, FSDP, mixed precision and serving with vLLM"
+kind   = "reading"
+file   = "Extra/NLP_24_Distributed_Training_and_Serving.pdf"
+status = "ready"
+
+[[extra]]
+name   = "Security and Enterprise NLP"
+detail = "Before Day 5: hallucination detection with semantic entropy and Chain-of-Verification, memorization and membership inference"
+kind   = "reading"
+file   = "Extra/NLP_25_Security_and_Enterprise_NLP.pdf"
+status = "ready"

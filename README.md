@@ -17,6 +17,9 @@ fixed yet.
 | 4 | Advanced VLM Training at Scale | Domain adaptation and catastrophic forgetting; quantization and QAT |
 | 5 | Enterprise VLMs: Applications, Security, Evaluation | Object hallucination on POPE; industrial anomaly detection |
 
+The **Extra** page holds the prerequisite reading: 15 decks from the KAUST
+Academy course library that teach the background the five days build on.
+
 Generated from
 [`Course_Website_Template`](https://github.com/KAUST-Academy/Course_Website_Template).
 
@@ -41,6 +44,8 @@ then copy it here.
 |---|---|
 | `Labs/Day_N/NN_<Name>.ipynb` | `Labs/Natural_Language_Processing/<Name>.ipynb` |
 | `Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb` | `Labs/Computer_Vision/Industrial_Anomaly_Detection_with_Foundation_Features.ipynb` |
+| `Extra/NLP_NN_<Name>.pdf` | `Lectures/Natural_Language_Processing/NN_<Name>.pdf` |
+| `Extra/CV_NN_<Name>.pdf` | `Lectures/Computer_Vision/NN_<Name>.pdf` |
 
 Files are numbered in teaching order within each day. Every lab downloads its
 dataset and models at run time and is sized for a free Colab T4 GPU.
@@ -60,7 +65,7 @@ optional, and without them the output is the template's:
   objectives and prerequisites (`[[overview.prerequisites]]`, a `topic` and a
   `detail` each). The template defines `summary` but never shows it.
 - **`extra_title` and `extra_blurb`** in `[course]` replace the Extra page's
-  heading and the line under it; this site has no Extra page yet.
+  heading and the line under it; here they call it *Prerequisite Reading*.
 - **No Extra page when there is no `[[extra]]` block**, and no Extra link in
   the nav, as on the
   [Claude Workshop](https://github.com/KAUST-Academy/2026_KAUST_Claude_Workshop)
@@ -90,7 +95,7 @@ The rest of this file is the template's manual.
 │   └── vendor/                 #   bootstrap + the two icon fonts the markup uses
 ├── Slides/Day_N/               # lecture PDFs, committed
 ├── Labs/Day_N/                 # Jupyter notebooks, committed
-├── Extra/                      # extra material; empty here, so no Extra page is built
+├── Extra/                      # prerequisite reading: library decks, committed
 ├── _site/                      # BUILT OUTPUT — git-ignored, never commit
 ├── dist/                       # offline bundles — git-ignored, never commit
 └── .github/workflows/pages.yml # build + link-check on every push and PR; deploy when enabled
