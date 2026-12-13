@@ -1,0 +1,234 @@
+# =============================================================================
+# Vision-Language Models — course content
+# Five days for Tahakom, delivered by KAUST Academy.
+#
+# This file is the single source of truth for the website. Edit it, run
+# `python3 build.py --check`, and every page is regenerated. Never edit the
+# generated HTML in _site/ — it is deleted and rebuilt every time.
+#
+# Resource `status`:
+#   todo   -> renders greyed out as "Coming soon", not linked, not checked.
+#   ready  -> renders as a button; `file` must exist or --check fails the build.
+#
+# One lecture deck and two labs per day. README.md says where each file comes
+# from.
+# =============================================================================
+
+[course]
+title      = "Vision-Language Models"
+title_lead = "Vision-Language"
+title_rest = "Models"
+
+tagline  = "A five-day course on vision-language models: how they are built, trained and adapted, how they reason over images, documents and video, and how they are evaluated and deployed in an enterprise."
+client   = "Tahakom"
+provider = "KAUST Academy"
+year     = "2026"
+
+# The dates are not fixed yet. Add them here (YYYY-MM-DD) once they are.
+# starts = ""
+# ends   = ""
+
+# Drives the footer licence link and the Colab URL pattern below.
+repo         = "KAUST-Academy/2026_Tahakom_Vision_Language_Models"
+
+license      = "GPL-3.0"
+license_note = "Recording and uploading lectures online is not permitted."
+
+# Shown under the "Course Overview" heading on the home page.
+summary = """
+Five days, each built around one lecture deck and two hands-on labs. The labs
+train or adapt a model in the notebook on a public dataset, and every one of
+them runs from top to bottom on a free Colab T4 GPU in under twenty minutes of
+compute.
+"""
+
+# -----------------------------------------------------------------------------
+# Overview — the "Course Overview" section of the home page. Delete this table
+# and its [[overview.prerequisites]] blocks to drop the section.
+# -----------------------------------------------------------------------------
+
+[overview]
+objectives = [
+  "Explain how contrastive pretraining aligns images and text, and how a vision encoder, a connector and a language model are combined into a vision-language model",
+  "Design a multimodal data pipeline with filtering, deduplication and quality scoring, and describe the staged recipe used to train a vision-language model",
+  "Adapt a vision-language model with instruction tuning and parameter-efficient fine-tuning, and reduce hallucination with preference data",
+  "Apply vision-language models to grounding, visual question answering, documents, charts, video and multimodal retrieval-augmented generation",
+  "Plan training at scale: visual token budgets, compute and memory estimates, continual pre-training, and quantized or distilled checkpoints for serving",
+  "Build enterprise applications around a vision-language model, from document intelligence and visual search to inspection and medical imaging",
+  "Evaluate vision-language models with suitable benchmarks, detect and mitigate hallucination, and threat-model a multimodal application",
+]
+
+  [[overview.prerequisites]]
+  topic  = "Programming"
+  detail = "Python and PyTorch, including writing a training loop"
+
+  [[overview.prerequisites]]
+  topic  = "Foundations"
+  detail = "Linear algebra, probability and optimization at the level of a first deep learning course"
+
+  [[overview.prerequisites]]
+  topic  = "Domain knowledge"
+  detail = "Transformers and attention, convolutional networks and vision transformers, and how large language models are trained and fine-tuned"
+
+  [[overview.prerequisites]]
+  topic  = "Tools and infrastructure"
+  detail = "A Google account for Colab, or a machine with an NVIDIA GPU of 16 GB or more"
+
+# -----------------------------------------------------------------------------
+# Days
+#
+# Labs are numbered in the order they are run. Each lab row says how long it
+# computes on a Colab T4.
+#
+# Colab URLs: https://colab.research.google.com/github/<repo>/blob/main/<path>
+# -----------------------------------------------------------------------------
+
+[[days]]
+slug  = "day1"
+label = "Day 1"
+title = "Foundations of Vision-Language Models"
+blurb = "How images and text meet: multimodal representations, contrastive learning with CLIP and SigLIP, vision encoders and visual tokens, connectors, and the main model families."
+icon  = "ri-eye-line"
+
+  [[days.resources]]
+  name   = "Foundations of Vision-Language Models"
+  detail = "The evolution of multimodal AI; joint and coordinated representations and shared embedding spaces; contrastive learning with CLIP and SigLIP; ViT, ConvNeXt and EVA encoders and their token budgets; dual encoders, encoder-decoders and encoder plus LLM designs; projection, cross-attention and query connectors; BLIP-2, Flamingo, LLaVA, Qwen-VL and other families."
+  kind   = "slides"
+  file   = "Slides/Day_1/01_Foundations_of_Vision_Language_Models.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: CLIP vs SigLIP Contrastive Losses"
+  detail = "Train a dual encoder on Flickr8k with the softmax and the sigmoid contrastive loss, on frozen DINOv2 and MiniLM backbones, and compare retrieval, the learned temperature and bias, and the effect of batch size. About 3 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_1/01_CLIP_vs_SigLIP_Contrastive_Losses.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_1/01_CLIP_vs_SigLIP_Contrastive_Losses.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Connectors and Visual Token Budgets"
+  detail = "Teach a frozen language model to caption Flickr8k images by training only the connector: an MLP that keeps every patch token against a small set of learned queries, compared on loss, caption quality and training time. About 10 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_1/02_VLM_Connectors_and_Visual_Token_Budgets.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_1/02_VLM_Connectors_and_Visual_Token_Budgets.ipynb"
+  status = "ready"
+
+[[days]]
+slug  = "day2"
+label = "Day 2"
+title = "Training, Fine-Tuning, and Adaptation of VLMs"
+blurb = "From raw web pairs to an adapted model: data curation, pretraining objectives, instruction tuning, parameter-efficient fine-tuning, preference optimization, synthetic data and distributed training."
+icon  = "ri-settings-4-line"
+
+  [[days.resources]]
+  name   = "Training, Fine-Tuning, and Adaptation of VLMs"
+  detail = "Multimodal datasets and curation pipelines with CLIPScore, SemDeDup and MetaCLIP; contrastive, matching and captioning objectives and staged training; instruction tuning and loss masking in LLaVA and InstructBLIP; adapters, LoRA, QLoRA and DoRA; hallucination metrics; RLHF, DPO and their multimodal variants; re-captioning and synthetic data; ZeRO, FSDP, monitoring and checkpoints."
+  kind   = "slides"
+  file   = "Slides/Day_2/01_Training_Fine_Tuning_and_Adaptation.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: Web Data Curation with CLIPScore Filtering"
+  detail = "Clean a sample of CC12M web image-text pairs with rules, exact and semantic deduplication and CLIPScore, then train the same small dual encoder on the whole pool, a random half and the top and bottom halves, and compare retrieval on Flickr8k. About 7 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_2/01_Web_Data_Curation_with_CLIPScore_Filtering.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_2/01_Web_Data_Curation_with_CLIPScore_Filtering.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Visual Instruction Tuning with LoRA"
+  detail = "Adapt SmolVLM-256M to radiology questions on SLAKE with LoRA adapters written from scratch: mask the loss to the answers, sweep the rank on a validation split, and merge the adapters back into the model. About 11 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_2/02_Visual_Instruction_Tuning_with_LoRA.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_2/02_Visual_Instruction_Tuning_with_LoRA.ipynb"
+  status = "ready"
+
+[[days]]
+slug  = "day3"
+label = "Day 3"
+title = "Multimodal Reasoning and Applications"
+blurb = "What a trained model can do: visual reasoning and prompting, grounding, question answering and captioning, documents and charts, spatial and video understanding, multimodal RAG, agents and robots."
+icon  = "ri-question-answer-line"
+
+  [[days.resources]]
+  name   = "Multimodal Reasoning and Applications"
+  detail = "Structured and visual prompting and trace evaluation; referring expressions, IoU, Grounding DINO and boxes as tokens; VQA datasets, language priors and blind baselines; captioning metrics; OCR pipelines against OCR-free models; charts, tables and diagrams; scene graphs and spatial reasoning; multi-image and video reasoning; multimodal RAG with ColPali, hybrid search and citations; tool use, GUI agents and vision-language-action models."
+  kind   = "slides"
+  file   = "Slides/Day_3/01_Multimodal_Reasoning_and_Applications.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: Referring Expression Grounding with Boxes as Text"
+  detail = "Teach SmolVLM-256M to answer a referring expression on RefCOCO with a bounding box written as text, score it with IoU on image-disjoint test sets, and check with ablations that it uses both the words and the image. About 17 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_3/01_Referring_Expression_Grounding_with_Boxes_as_Text.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_3/01_Referring_Expression_Grounding_with_Boxes_as_Text.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Visual Document Retrieval with Late Interaction"
+  detail = "Retrieve document pages as images on ViDoRe with ColQwen2: compare BM25 on OCR text, mean pooling and MaxSim late interaction, fuse rankings, trade storage for quality with token pooling, and train a small single-vector head by distillation. About 8 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_3/02_Visual_Document_Retrieval_with_Late_Interaction.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_3/02_Visual_Document_Retrieval_with_Late_Interaction.ipynb"
+  status = "ready"
+
+[[days]]
+slug  = "day4"
+label = "Day 4"
+title = "Advanced VLM Training at Scale"
+blurb = "Running and planning large training jobs: pre-training mixtures and curricula, connector and resolution choices, compute planning, mixture of experts, continual pre-training, RL for reasoning, ablations and deployment hand-off."
+icon  = "ri-cpu-line"
+
+  [[days.resources]]
+  name   = "Advanced VLM Training at Scale"
+  detail = "Large-scale pre-training data, mixtures, stages and curricula; connector design from MLPs to resamplers; native resolution, tiling and token compression; scaling laws and token, FLOP and memory accounting; mixture-of-experts and efficient VLMs; continual pre-training, replay and forgetting; RL with verifiable rewards for multimodal reasoning; hallucination-aware training; ablation methodology; quantization, QAT, distillation and the hand-off to serving."
+  kind   = "slides"
+  file   = "Slides/Day_4/01_Advanced_VLM_Training_at_Scale.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: Domain Adaptation and Catastrophic Forgetting"
+  detail = "Fine-tune SmolVLM-256M on medical questions from SLAKE at a gentle and at an aggressive learning rate, measure what happens to its accuracy on everyday photographs in A-OKVQA, and restore it by replaying general examples. About 20 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_4/01_Domain_Adaptation_and_Catastrophic_Forgetting_in_VLMs.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_4/01_Domain_Adaptation_and_Catastrophic_Forgetting_in_VLMs.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Quantization Sensitivity and Quantization-Aware Training"
+  detail = "Quantize the vision encoder, the connector and the language model of SmolVLM-256M separately from 8 down to 3 bits to find which part breaks first, then recover the 4-bit language model with quantization-aware training and distillation from the full-precision model. About 10 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_4/02_VLM_Quantization_Sensitivity_and_Quantization_Aware_Training.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_4/02_VLM_Quantization_Sensitivity_and_Quantization_Aware_Training.ipynb"
+  status = "ready"
+
+[[days]]
+slug  = "day5"
+label = "Day 5"
+title = "Enterprise VLMs: Applications, Security, Evaluation"
+blurb = "Vision-language models in production: document intelligence, visual search, copilots, inspection, medical and video applications, then evaluation, hallucination, safety, privacy and adoption."
+icon  = "ri-building-line"
+
+  [[days.resources]]
+  name   = "Enterprise VLMs: Applications, Security, Evaluation"
+  detail = "Enterprise document intelligence and long documents; visual search and multimodal retrieval; GUI grounding and multimodal copilots; industrial inspection with PatchCore, WinCLIP and AnomalyGPT; medical and scientific imaging; retail, transport and privacy-aware video; benchmarks from MMMU to OCRBench; hallucination detection and mitigation; multimodal safety and robustness; privacy, responsible AI and governance; best practices for adoption."
+  kind   = "slides"
+  file   = "Slides/Day_5/01_Enterprise_VLMs_Applications_Security_Evaluation.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: Object Hallucination with POPE and Hidden-State Probes"
+  detail = "Measure object hallucination in SmolVLM-256M on the three POPE subsets, show that false positives follow the language prior, and reduce them with a calibrated threshold, visual contrastive decoding and linear probes on the hidden states, with a blind probe as the control. About 4 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_5/01_Object_Hallucination_with_POPE_and_Hidden_State_Probes.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_5/01_Object_Hallucination_with_POPE_and_Hidden_State_Probes.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Industrial Anomaly Detection with Foundation Features"
+  detail = "Find defects on four MVTec AD categories having seen only normal parts, three ways: CLIP zero-shot prompts, a DINOv2 patch memory bank built from 1, 4, 16 or all normal images, and a small autoencoder on patch features, scored at image and pixel level. About 5 minutes on a T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
+  status = "ready"

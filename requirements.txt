@@ -1,0 +1,30 @@
+# Lab environment for this course.
+#
+# All ten labs need an NVIDIA GPU with about 16 GB of memory (they are sized for
+# a free Colab T4), so this is a CUDA environment, not the template's CPU-only
+# stack. On Colab nothing here needs installing: every package is already in
+# the runtime.
+#
+# The base stack is pinned to minor versions so a wheelhouse built weeks before
+# the course installs the same thing on the day. See OFFLINE.md for the
+# `pip download` / `--no-index` offline install.
+
+numpy~=2.1
+pandas~=2.2
+matplotlib~=3.9
+pillow
+pyarrow
+scikit-learn      # Day 5: AUROC
+nltk              # Day 1: BLEU
+tqdm
+
+jupyterlab~=4.2
+ipywidgets~=8.1
+
+torch
+torchvision
+transformers
+huggingface_hub
+kagglehub         # Days 1 and 2: Flickr8k
+sentencepiece
+safetensors
