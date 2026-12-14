@@ -38,6 +38,10 @@ license_note = "Recording and uploading lectures online is not permitted."
 extra_title = "Prerequisite Reading"
 extra_blurb = "The decks that teach the background the five days build on. Read them before the course, in this order; each says which days it prepares for."
 
+# Heading of the Recordings page, which links the Zoom recordings of the sessions.
+recordings_title = "Session Recordings"
+recordings_blurb = "Zoom recordings of the live sessions. Each one opens on Zoom and asks for the passcode shown beside it."
+
 # Shown under the "Course Overview" heading on the home page.
 summary = """
 Five days, each built around one lecture deck and two hands-on labs. The labs
@@ -237,6 +241,19 @@ icon  = "ri-building-line"
   file   = "Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_5/02_Industrial_Anomaly_Detection_with_Foundation_Features.ipynb"
   status = "ready"
+
+# -----------------------------------------------------------------------------
+# Recordings — Zoom recordings of the live sessions, one block per session, in
+# the order they were given. `url` is the share link and `passcode` is shown
+# beside it. They need the internet, so they are not in the offline bundle.
+# -----------------------------------------------------------------------------
+
+[[recordings]]
+name     = "Day 1: Foundations of Vision-Language Models"
+detail   = "Recorded on 13 December 2026."
+url      = "https://kaust.zoom.us/rec/share/W2czwhp0SMktOQ-TFDVJFRXVcoKHYCVxhrUyQnQ9-UI4H2HCyeNcgKUsfKQFSaw1.Uc-gi5eW92FBD5sX?startTime=1797141668000"
+passcode = "=N6%w9am"
+status   = "ready"
 
 # -----------------------------------------------------------------------------
 # Extra — prerequisite reading. Decks from the KAUST Academy course library

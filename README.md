@@ -19,6 +19,7 @@ fixed yet.
 
 The **Extra** page holds the prerequisite reading: 15 decks from the KAUST
 Academy course library that teach the background the five days build on.
+The **Recordings** page links the Zoom recordings of the live sessions.
 
 Generated from
 [`Course_Website_Template`](https://github.com/KAUST-Academy/Course_Website_Template).
@@ -57,7 +58,7 @@ Adding or replacing a file is: drop it in, add or update its entry in
 
 ## What this site adds to the template
 
-`build.py` and the stylesheet add four things to the template. Each is
+`build.py` and the stylesheet add five things to the template. Each is
 optional, and without them the output is the template's:
 
 - **`[overview]`** in `course.toml` puts a *Course Overview* section on the home
@@ -70,6 +71,12 @@ optional, and without them the output is the template's:
   the nav, as on the
   [Claude Workshop](https://github.com/KAUST-Academy/2026_KAUST_Claude_Workshop)
   site. Adding an `[[extra]]` block brings both back.
+- **`[[recordings]]`** in `course.toml` add a *Recordings* page and a
+  Recordings link in the nav, between Day 5 and Extra. Each block has a
+  `name`, a `detail`, the Zoom share `url` (a *Watch* button) and a
+  `passcode`, shown under the detail; `recordings_title` and
+  `recordings_blurb` in `[course]` set the page heading. `--check` accepts a
+  `url` in place of a `file`. With no block there is no page and no link.
 - **Notebook buttons carry `download`**, as on the other Tahakom sites, because
   GitHub Pages serves `.ipynb` as raw JSON.
 
@@ -168,7 +175,8 @@ is closest to how the classroom will. **Test both.**
 
 1. `build.py` reads `course.toml` with `tomllib`.
 2. For each `[[days]]` entry it renders one `<slug>.html`, plus `index.html`
-   and, when there are `[[extra]]` blocks, `extra.html`.
+   and, when there are `[[extra]]` or `[[recordings]]` blocks, `extra.html`
+   or `recordings.html`.
 3. `theme/` is copied to `_site/assets/`.
 4. `Slides/`, `Labs/` and `Extra/` are copied into `_site/` verbatim — so the
    PDFs and notebooks travel with the HTML, and Pages and the USB bundle are

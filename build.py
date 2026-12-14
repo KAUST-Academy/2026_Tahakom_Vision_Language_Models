@@ -112,10 +112,13 @@ def head(title: str, remixicon: bool) -> str:
 """
 
 
-def header(days: list[dict], current: str, show_extra: bool = True) -> str:
+def header(days: list[dict], current: str, show_extra: bool = True,
+           show_recordings: bool = False) -> str:
     """Home page centres the nav; inner pages push the logo left. As in the original."""
     items = [("index", "Home", "index.html")]
     items += [(d["slug"], d["label"], f'{d["slug"]}.html') for d in days]
+    if show_recordings:
+        items += [("recordings", "Recordings", "recordings.html")]
     if show_extra:
         items += [("extra", "Extra", "extra.html")]
 
@@ -184,6 +187,9 @@ def footer(course: dict) -> str:
 def resource_row(r: dict) -> str:
     name = e(r.get("name", "Untitled"))
     detail = e(r.get("detail", ""))
+    if r.get("passcode"):
+        # Recordings: the passcode sits under the description, copyable.
+        detail += f'<br><strong>Passcode:</strong> <code>{e(r["passcode"])}</code>'
     status = r.get("status", "todo")
 
     if status != "ready":
@@ -198,6 +204,11 @@ def resource_row(r: dict) -> str:
             # browsers show as raw JSON; `download` makes them save the file.
             dl = " download" if r["file"].lower().endswith(".ipynb") else ""
             btns.append(f'<a href="{url(r["file"])}" class="table-btn"{dl}>{e(label)}</a>')
+        if r.get("url"):
+            # An external link (a recording); it needs the internet.
+            btns.append(
+                f'<a href="{e(r["url"])}" class="table-btn" target="_blank" rel="noopener">{e(r.get("button", "Watch"))}</a>'
+            )
         if r.get("colab"):
             # Kept alongside the local file, not instead of it: this course is
             # delivered with no internet, and Colab needs some.
@@ -213,16 +224,17 @@ def resource_row(r: dict) -> str:
             </tr>"""
 
 
-def resource_table(resources: list[dict]) -> str:
+def resource_table(resources: list[dict],
+                   cols: tuple[str, str, str] = ("Topic", "Description &amp; Objectives", "Resource")) -> str:
     rows = "\n".join(resource_row(r) for r in resources)
     return f"""    <div class="container mb-5 animate-up delay-100">
       <div class="table-container">
         <table class="custom-table">
           <thead>
             <tr>
-              <th scope="col" style="width: 25%">Topic</th>
-              <th scope="col">Description &amp; Objectives</th>
-              <th scope="col" style="width: 20%; text-align: center;">Resource</th>
+              <th scope="col" style="width: 25%">{cols[0]}</th>
+              <th scope="col">{cols[1]}</th>
+              <th scope="col" style="width: 20%; text-align: center;">{cols[2]}</th>
             </tr>
           </thead>
           <tbody>
@@ -297,7 +309,8 @@ def overview(course: dict, ov: dict) -> str:
 DELAYS = ["delay-100", "delay-200", "delay-300"]
 
 
-def render_index(course: dict, days: list[dict], ov: dict, show_extra: bool = True) -> str:
+def render_index(course: dict, days: list[dict], ov: dict, show_extra: bool = True,
+                 show_recordings: bool = False) -> str:
     confetti = "\n".join(
         f'      <div class="confetti-shape confetti-{i}"></div>' for i in range(1, 13)
     )
@@ -313,7 +326,7 @@ def render_index(course: dict, days: list[dict], ov: dict, show_extra: bool = Tr
     )
 
     return f"""{head(course.get('title', 'Course'), remixicon=True)}
-{header(days, 'index', show_extra)}
+{header(days, 'index', show_extra, show_recordings)}
   <!-- ======= Hero Section ======= -->
   <section id="hero">
     <!-- Confetti shapes -->
@@ -354,10 +367,11 @@ def render_index(course: dict, days: list[dict], ov: dict, show_extra: bool = Tr
 """
 
 
-def render_day(course: dict, days: list[dict], day: dict, show_extra: bool = True) -> str:
+def render_day(course: dict, days: list[dict], day: dict, show_extra: bool = True,
+               show_recordings: bool = False) -> str:
     title = f"{day['label']} - {day['title']}"
     return f"""{head(title, remixicon=False)}
-{header(days, day['slug'], show_extra)}
+{header(days, day['slug'], show_extra, show_recordings)}
   <main id="main">
     <div class="breadcrumbs animate-up">
       <div class="container">
@@ -377,11 +391,12 @@ def render_day(course: dict, days: list[dict], day: dict, show_extra: bool = Tru
 """
 
 
-def render_extra(course: dict, days: list[dict], extra: list[dict]) -> str:
+def render_extra(course: dict, days: list[dict], extra: list[dict],
+                 show_recordings: bool = False) -> str:
     title = course.get("extra_title", "Extra Resources")
     blurb = para(course.get("extra_blurb", "Additional materials and references shared during the course."))
     return f"""{head(f'Extra - {title}', remixicon=False)}
-{header(days, 'extra')}
+{header(days, 'extra', True, show_recordings)}
   <main id="main">
     <div class="breadcrumbs animate-up">
       <div class="container">
@@ -391,6 +406,31 @@ def render_extra(course: dict, days: list[dict], extra: list[dict]) -> str:
     </div>
 
 {resource_table(extra)}
+  </main>
+
+{NAV_SCRIPT}
+
+</body>
+
+</html>
+"""
+
+
+def render_recordings(course: dict, days: list[dict], recordings: list[dict],
+                      show_extra: bool = True) -> str:
+    title = course.get("recordings_title", "Recordings")
+    blurb = para(course.get("recordings_blurb", "Recordings of the live sessions."))
+    return f"""{head(f'Recordings - {title}', remixicon=False)}
+{header(days, 'recordings', show_extra, True)}
+  <main id="main">
+    <div class="breadcrumbs animate-up">
+      <div class="container">
+        <h2>{e(title)}</h2>
+        <p>{e(blurb)}</p>
+      </div>
+    </div>
+
+{resource_table(recordings, ("Session", "Details", "Recording"))}
   </main>
 
 {NAV_SCRIPT}
@@ -415,6 +455,7 @@ def build() -> dict:
     course = data.get("course", {})
     days = data.get("days", [])
     extra = data.get("extra", [])
+    recordings = data.get("recordings", [])
 
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -437,15 +478,19 @@ def build() -> dict:
 
     # No [[extra]] blocks -> no Extra page and no Extra link in the nav.
     show_extra = bool(extra)
+    # Likewise, no [[recordings]] blocks -> no Recordings page or nav link.
+    show_rec = bool(recordings)
     ov = data.get("overview", {})
-    (SITE / "index.html").write_text(render_index(course, days, ov, show_extra), encoding="utf-8")
+    (SITE / "index.html").write_text(render_index(course, days, ov, show_extra, show_rec), encoding="utf-8")
     for d in days:
-        (SITE / f"{d['slug']}.html").write_text(render_day(course, days, d, show_extra), encoding="utf-8")
+        (SITE / f"{d['slug']}.html").write_text(render_day(course, days, d, show_extra, show_rec), encoding="utf-8")
+    if show_rec:
+        (SITE / "recordings.html").write_text(render_recordings(course, days, recordings, show_extra), encoding="utf-8")
     if show_extra:
-        (SITE / "extra.html").write_text(render_extra(course, days, extra), encoding="utf-8")
+        (SITE / "extra.html").write_text(render_extra(course, days, extra, show_rec), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"built {1 + len(days) + show_extra} pages -> {SITE.relative_to(ROOT)}/")
+    print(f"built {1 + len(days) + show_rec + show_extra} pages -> {SITE.relative_to(ROOT)}/")
     return data
 
 
@@ -456,6 +501,7 @@ def check(data: dict) -> int:
 
     groups = [(d["label"], d.get("resources", [])) for d in data.get("days", [])]
     groups.append(("Extra", data.get("extra", [])))
+    groups.append(("Recordings", data.get("recordings", [])))
 
     for label, resources in groups:
         for r in resources:
@@ -466,7 +512,9 @@ def check(data: dict) -> int:
             ready += 1
             f = r.get("file")
             if not f:
-                problems.append(f"{label}: '{name}' is ready but has no `file`")
+                # A recording is an external link: it needs a `url` instead.
+                if not r.get("url"):
+                    problems.append(f"{label}: '{name}' is ready but has no `file` or `url`")
             elif not (ROOT / f).exists():
                 problems.append(f"{label}: '{name}' -> missing file {f}")
 
