@@ -2,8 +2,8 @@
 #
 # All ten labs need an NVIDIA GPU with about 16 GB of memory (they are sized for
 # a free Colab T4), so this is a CUDA environment, not the template's CPU-only
-# stack. On Colab nothing here needs installing: every package is already in
-# the runtime.
+# stack. On Colab every package here is already in the runtime except
+# rank_bm25, which the Day 3 retrieval lab installs itself.
 #
 # The base stack is pinned to minor versions so a wheelhouse built weeks before
 # the course installs the same thing on the day. See OFFLINE.md for the
@@ -14,9 +14,10 @@ pandas~=2.2
 matplotlib~=3.9
 pillow
 pyarrow
-scikit-learn      # Day 5: AUROC
+scikit-learn      # Day 3: k-means; Day 5: AUROC
 nltk              # Day 1: BLEU
 tqdm
+rank_bm25         # Day 3: BM25
 
 jupyterlab~=4.2
 ipywidgets~=8.1

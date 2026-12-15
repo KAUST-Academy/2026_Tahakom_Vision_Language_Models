@@ -183,7 +183,7 @@ icon  = "ri-question-answer-line"
 
   [[days.resources]]
   name   = "Lab 2: Visual Document Retrieval with Late Interaction"
-  detail = "Retrieve document pages as images on ViDoRe with ColQwen2: compare BM25 on OCR text, mean pooling and MaxSim late interaction, fuse rankings, trade storage for quality with token pooling, and train a small single-vector head by distillation. About 8 minutes on a T4 GPU."
+  detail = "Find the page that answers a question among 500 ViDoRe pages, scanned DocVQA documents and ArxivQA figures, three ways: BM25 on the OCR text, MaxSim late interaction over ColQwen2 patch vectors, and one averaged vector per page. See which patches matched, cut storage by pooling the patch vectors, and search the pages with your own question. About 8 to 10 minutes on a T4 GPU."
   kind   = "lab"
   file   = "Labs/Day_3/02_Visual_Document_Retrieval_with_Late_Interaction.ipynb"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_3/02_Visual_Document_Retrieval_with_Late_Interaction.ipynb"
