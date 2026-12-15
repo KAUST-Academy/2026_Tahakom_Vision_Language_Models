@@ -107,6 +107,13 @@ icon  = "ri-eye-line"
   status = "ready"
 
   [[days.resources]]
+  name   = "Foundations of Vision-Language Models (Annotated)"
+  detail = "The Day 1 deck revised, with the notes written on the slides during the session."
+  kind   = "slides"
+  file   = "Slides/Day_1/02_Foundations_of_Vision_Language_Models_Annotated.pdf"
+  status = "ready"
+
+  [[days.resources]]
   name   = "Lab 1: CLIP vs SigLIP Contrastive Losses"
   detail = "Train a dual encoder on Flickr8k with the softmax and the sigmoid contrastive loss, on frozen DINOv2 and MiniLM backbones, and compare retrieval, the learned temperature and bias, and the effect of batch size. About 3 minutes on a T4 GPU."
   kind   = "lab"
@@ -253,6 +260,13 @@ name     = "Day 1: Foundations of Vision-Language Models"
 detail   = "Recorded on 13 December 2026."
 url      = "https://kaust.zoom.us/rec/share/W2czwhp0SMktOQ-TFDVJFRXVcoKHYCVxhrUyQnQ9-UI4H2HCyeNcgKUsfKQFSaw1.Uc-gi5eW92FBD5sX?startTime=1797141668000"
 passcode = "=N6%w9am"
+status   = "ready"
+
+[[recordings]]
+name     = "Day 2: Training, Fine-Tuning, and Adaptation of VLMs"
+detail   = "Recorded on 14 December 2026."
+url      = "https://kaust.zoom.us/rec/share/P7UF5MjydTsqzPnNWfs839XLVp7VA3763JnHCSt7GyTGwR8wRyNRi31F2y-PCNQ.tev6-FzPisQeGNNE"
+passcode = "CY4&qbL&"
 status   = "ready"
 
 # -----------------------------------------------------------------------------
