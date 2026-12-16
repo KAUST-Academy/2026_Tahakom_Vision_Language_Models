@@ -269,6 +269,13 @@ url      = "https://kaust.zoom.us/rec/share/P7UF5MjydTsqzPnNWfs839XLVp7VA3763JnH
 passcode = "CY4&qbL&"
 status   = "ready"
 
+[[recordings]]
+name     = "Day 4: Advanced VLM Training at Scale"
+detail   = "Recorded on 16 December 2026."
+url      = "https://kaust.zoom.us/rec/share/IPzT2WbdmhG7HlverrOeT6qEzwPLhMlAslwrgCCW_MkIe7dQYmUAYEUXrLbPpgu0.0M2r-m8q_f6QwC4s"
+passcode = "K1ZW$UCF"
+status   = "ready"
+
 # -----------------------------------------------------------------------------
 # Extra — prerequisite reading. Decks from the KAUST Academy course library
 # (Artificial-Intelligence-Courses, Lectures/), file names prefixed with their
