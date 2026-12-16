@@ -205,15 +205,15 @@ icon  = "ri-cpu-line"
 
   [[days.resources]]
   name   = "Lab 1: Domain Adaptation and Catastrophic Forgetting"
-  detail = "Fine-tune SmolVLM-256M on medical questions from SLAKE at a gentle and at an aggressive learning rate, measure what happens to its accuracy on everyday photographs in A-OKVQA, and restore it by replaying general examples. About 20 minutes on a T4 GPU."
+  detail = "Fine-tune SmolVLM-256M on SLAKE radiology questions with PEFT LoRA and the Hugging Face Trainer, at a gentle and at an aggressive learning rate, while a callback tracks its accuracy on everyday photographs in A-OKVQA; restore that accuracy by replaying general examples in half of every batch, then save, reload and merge the adapter. Its three training runs took about 36 minutes on a V100 GPU, and take longer on a T4."
   kind   = "lab"
   file   = "Labs/Day_4/01_Domain_Adaptation_and_Catastrophic_Forgetting_in_VLMs.ipynb"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_4/01_Domain_Adaptation_and_Catastrophic_Forgetting_in_VLMs.ipynb"
   status = "ready"
 
   [[days.resources]]
-  name   = "Lab 2: Quantization Sensitivity and Quantization-Aware Training"
-  detail = "Quantize the vision encoder, the connector and the language model of SmolVLM-256M separately from 8 down to 3 bits to find which part breaks first, then recover the 4-bit language model with quantization-aware training and distillation from the full-precision model. About 10 minutes on a T4 GPU."
+  name   = "Lab 2: Quantization Sensitivity with torchao and bitsandbytes"
+  detail = "Quantize the vision encoder, the connector and the language model of SmolVLM-256M separately from 8 down to 3 bits with torchao to find which part breaks first, follow the error as it grows layer by layer through the language model, and compare 4-bit NF4 from bitsandbytes. About 10 minutes on a T4 GPU."
   kind   = "lab"
   file   = "Labs/Day_4/02_VLM_Quantization_Sensitivity_and_Quantization_Aware_Training.ipynb"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_Tahakom_Vision_Language_Models/blob/main/Labs/Day_4/02_VLM_Quantization_Sensitivity_and_Quantization_Aware_Training.ipynb"
@@ -267,6 +267,13 @@ name     = "Day 2: Training, Fine-Tuning, and Adaptation of VLMs"
 detail   = "Recorded on 14 December 2026."
 url      = "https://kaust.zoom.us/rec/share/P7UF5MjydTsqzPnNWfs839XLVp7VA3763JnHCSt7GyTGwR8wRyNRi31F2y-PCNQ.tev6-FzPisQeGNNE"
 passcode = "CY4&qbL&"
+status   = "ready"
+
+[[recordings]]
+name     = "Day 3: Multimodal Reasoning and Applications"
+detail   = "Recorded on 15 December 2026; 4 hours 22 minutes."
+url      = "https://kaust.zoom.us/rec/share/36z_6s0ghjuHO952pTmjvlNje_5E364yWKN9HPzrbClNP74icEvqXVEM4spIyxs0.7oFceoF-7BDskpvJ"
+passcode = "G!2y7Qyc"
 status   = "ready"
 
 [[recordings]]

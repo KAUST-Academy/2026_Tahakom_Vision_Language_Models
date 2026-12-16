@@ -2,8 +2,8 @@
 #
 # All ten labs need an NVIDIA GPU with about 16 GB of memory (they are sized for
 # a free Colab T4), so this is a CUDA environment, not the template's CPU-only
-# stack. On Colab every package here is already in the runtime except
-# rank_bm25, which the Day 3 retrieval lab installs itself.
+# stack. On Colab the labs pip-install what the runtime lacks (rank_bm25,
+# peft, torchao, bitsandbytes, num2words) themselves.
 #
 # The base stack is pinned to minor versions so a wheelhouse built weeks before
 # the course installs the same thing on the day. See OFFLINE.md for the
@@ -29,3 +29,9 @@ huggingface_hub
 kagglehub         # Days 1 and 2: Flickr8k
 sentencepiece
 safetensors
+peft              # Day 4: LoRA
+datasets          # Day 4: interleave_datasets for replay
+accelerate        # Day 4: Trainer
+num2words         # Day 4: needed by the SmolVLM processor
+torchao           # Day 4: quantization; must match the installed torch
+bitsandbytes      # Day 4: NF4
